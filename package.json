@@ -1,0 +1,13 @@
+{
+  "name": "dhool-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dhool TV app API: tamildhool.tech listings, posters and stream resolver",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
