@@ -16,7 +16,7 @@ const HOME_TTL_MS = 4 * 60 * 1000;
 const CATS_TTL_MS = 6 * 60 * 60 * 1000;
 const BB_TIMEOUT_MS = 45000;
 const POSTS_PER_CHANNEL = 24;
-const MAX_DATES = 7;
+const MAX_DATES = 5;
 const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -412,7 +412,15 @@ async function buildHome() {
   }
 
   const allDates = [...new Set(rawEpisodes.map((e) => e.ep.date))].sort().reverse();
-  const dates = allDates.slice(0, MAX_DATES);
+  const dateChannels = new Map();
+  for (const row of rawEpisodes) {
+    if (!dateChannels.has(row.ep.date)) dateChannels.set(row.ep.date, new Set());
+    dateChannels.get(row.ep.date).add(row.channel);
+  }
+  // Older days only have one channel because each channel fetch is capped;
+  // keep days that look complete, falling back to raw dates if none qualify.
+  const coveredDates = allDates.filter((d) => dateChannels.get(d).size >= 2);
+  const dates = (coveredDates.length ? coveredDates : allDates).slice(0, MAX_DATES);
   const allowedDates = new Set(dates);
   const today = istToday();
   const defaultDate = dates.includes(today) ? today : dates[0] || today;
