@@ -1,0 +1,17 @@
+{
+  "id": "com.dhool.tv",
+  "version": "1.0.0",
+  "vendor": "Dhool",
+  "type": "web",
+  "main": "index.html",
+  "title": "Dhool",
+  "appDescription": "Today's Tamil TV episodes from Sun TV, Vijay TV, Zee Tamil and Sony Vizha.",
+  "icon": "icon.png",
+  "iconColor": "#0A0C12",
+  "resolution": "1920x1080",
+  "handlesRelaunch": true,
+  "disableBackHistoryAPI": true,
+  "transparent": false,
+  "requiredPermissions": ["internet", "media.operation"],
+  "requiredACG": []
+}
