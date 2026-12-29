@@ -528,6 +528,25 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  if (url.pathname === '/api/_probe') {
+    const t0 = Date.now();
+    try {
+      const r = await fetch('https://video.maskr.blog/F8hHxDCQLgifHxZOeaPI', {
+        headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' },
+        redirect: 'manual',
+      });
+      const loc = r.headers.get('location') || '';
+      const out = { status: r.status, host: loc ? new URL(loc).hostname : null, ms: Date.now() - t0 };
+      if (loc) {
+        const r2 = await fetch(loc, { headers: { 'User-Agent': UA, Referer: 'https://www.google.com/' }, redirect: 'manual' });
+        out.step2 = { status: r2.status, loc: (r2.headers.get('location') || '').slice(0, 60), cookies: r2.headers.getSetCookie ? r2.headers.getSetCookie().length : 0 };
+      }
+      return send(res, 200, out);
+    } catch (e) {
+      return send(res, 200, { error: String((e && e.cause && e.cause.code) || e.message || e), ms: Date.now() - t0 });
+    }
+  }
+
   if (url.pathname === '/api/home') {
     try {
       const data = await getHome();
